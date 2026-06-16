@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Angular (microfrontendsv2)
+microfrontendsv2/dist/
+microfrontendsv2/.angular/
+microfrontendsv2/tmp/
+microfrontendsv2/out-tsc/
+
+# Maven / Spring Boot (proyecto_api_rest_cliente_base)
+proyecto_api_rest_cliente_base/target/
+proyecto_api_rest_cliente_base/.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+*.log
+npm-debug.log
+yarn-error.log
+
+# IDE - Visual Studio Code
+.vscode/
+
+# IDE - JetBrains
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db

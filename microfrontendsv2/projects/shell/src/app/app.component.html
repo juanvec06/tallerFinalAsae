@@ -1,0 +1,31 @@
+<div class="app-container">
+  <app-header></app-header>
+
+  <nav class="p-2 bg-light border-bottom">
+    <a routerLink="/clientes" class="btn btn-outline-primary btn-sm me-2">Listar Clientes</a>
+    <a routerLink="/registrarClientes" class="btn btn-outline-success btn-sm me-2">Registrar Clientes</a>
+  </nav>
+
+  <main class="p-3">
+    <router-outlet></router-outlet>
+
+    <hr class="my-4">
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <h5 class="card-title">Lista de Clientes</h5>
+        <app-clientes-wrapper></app-clientes-wrapper>
+      </div>
+      <div class="col-md-4">
+        <h5 class="card-title">Estadísticas</h5>
+        <app-estadisticas-wrapper></app-estadisticas-wrapper>
+      </div>
+      <div class="col-md-4">
+        <h5 class="card-title">Registrar Cliente</h5>
+        <app-registrar-cliente-wrapper></app-registrar-cliente-wrapper>
+      </div>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

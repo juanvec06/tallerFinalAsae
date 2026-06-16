@@ -1,0 +1,35 @@
+<div class="alert alert-danger" *ngIf="error">
+  {{ error }}
+</div>
+
+<div class="card text-white bg-primary mb-3" *ngIf="clientes.length > 0">
+  <div class="card-header">Listado de Clientes</div>
+  <div class="card-body">
+    <table class="table table-bordered table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Email</th>
+          <th>Fecha Creación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cliente of clientes">
+          <td>{{cliente.id}}</td>
+          <td>{{cliente.codigoUnico}}</td>
+          <td>{{cliente.nombre}}</td>
+          <td>{{cliente.apellido}}</td>
+          <td>{{cliente.email}}</td>
+          <td>{{cliente.createAt}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="alert alert-info" *ngIf="clientes.length === 0 && !error">
+  No hay clientes registrados.
+</div>

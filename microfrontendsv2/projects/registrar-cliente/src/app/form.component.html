@@ -1,0 +1,75 @@
+<div class="container">
+  <h2>Crear Cliente</h2>
+  <hr>
+  <div class="row">
+    <div class="col-sm-6">
+      <form [formGroup]="formulario" (ngSubmit)="crearCliente()">
+        <div class="form-group row mb-3">
+          <label class="col-form-label col-sm-3">Código Único</label>
+          <div class="col-sm-7">
+            <input type="text" class="form-control" formControlName="codigoUnico"
+              [class.is-invalid]="(submitted && f['codigoUnico'].errors) || errores?.codigoUnico">
+            <div class="invalid-feedback" *ngIf="submitted && f['codigoUnico'].errors">
+              <span *ngIf="f['codigoUnico'].errors['required']">El código único es obligatorio</span>
+              <span *ngIf="f['codigoUnico'].errors['minlength']">Mínimo 3 caracteres</span>
+              <span *ngIf="f['codigoUnico'].errors['maxlength']">Máximo 20 caracteres</span>
+              <span *ngIf="f['codigoUnico'].errors['codigoUnicoTomado']">Este código ya está registrado</span>
+            </div>
+            <div class="invalid-feedback" *ngIf="errores?.codigoUnico">
+              {{ errores.codigoUnico }}
+            </div>
+          </div>
+        </div>
+        <div class="form-group row mb-3">
+          <label class="col-form-label col-sm-3">Nombre</label>
+          <div class="col-sm-7">
+            <input type="text" class="form-control" formControlName="nombre"
+              [class.is-invalid]="(submitted && f['nombre'].errors) || errores?.nombre">
+            <div class="invalid-feedback" *ngIf="submitted && f['nombre'].errors">
+              <span *ngIf="f['nombre'].errors['required']">El nombre es obligatorio</span>
+              <span *ngIf="f['nombre'].errors['minlength']">Mínimo 2 caracteres</span>
+              <span *ngIf="f['nombre'].errors['maxlength']">Máximo 50 caracteres</span>
+            </div>
+            <div class="invalid-feedback" *ngIf="errores?.nombre">
+              {{ errores.nombre }}
+            </div>
+          </div>
+        </div>
+        <div class="form-group row mb-3">
+          <label class="col-form-label col-sm-3">Apellido</label>
+          <div class="col-sm-7">
+            <input type="text" class="form-control" formControlName="apellido"
+              [class.is-invalid]="(submitted && f['apellido'].errors) || errores?.apellido">
+            <div class="invalid-feedback" *ngIf="submitted && f['apellido'].errors">
+              <span *ngIf="f['apellido'].errors['required']">El apellido es obligatorio</span>
+              <span *ngIf="f['apellido'].errors['minlength']">Mínimo 2 caracteres</span>
+              <span *ngIf="f['apellido'].errors['maxlength']">Máximo 50 caracteres</span>
+            </div>
+            <div class="invalid-feedback" *ngIf="errores?.apellido">
+              {{ errores.apellido }}
+            </div>
+          </div>
+        </div>
+        <div class="form-group row mb-3">
+          <label class="col-form-label col-sm-3">Email</label>
+          <div class="col-sm-7">
+            <input type="email" class="form-control" formControlName="email"
+              [class.is-invalid]="(submitted && f['email'].errors) || errores?.email">
+            <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
+              <span *ngIf="f['email'].errors['required']">El email es obligatorio</span>
+              <span *ngIf="f['email'].errors['email']">Debe proporcionar un email válido</span>
+            </div>
+            <div class="invalid-feedback" *ngIf="errores?.email">
+              {{ errores.email }}
+            </div>
+          </div>
+        </div>
+        <div class="form-group row">
+          <div class="col-sm-7 offset-sm-3">
+            <button type="submit" class="btn btn-primary">Crear</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+# ===== Secretos / credenciales =====
+# Nunca subir las claves de Firebase ni la carpeta de secretos
+secrets/
+**/serviceAccountKey*.json
+
+# ===== Build =====
+**/target/
+**/build/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.iml
+
+# ===== Sistema =====
+.DS_Store
+Thumbs.db

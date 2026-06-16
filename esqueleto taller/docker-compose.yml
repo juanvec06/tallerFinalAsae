@@ -1,0 +1,91 @@
+services:
+  mysql-container:
+    container_name: mysql-container
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: bdpruebas
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - mired
+  eureka-server:
+    container_name: directorioeureka
+    build: ./directorio
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    networks:
+      - mired
+  microservicio-productos:
+    container_name: microservicio-productos
+    build: ./productos
+    ports:
+      - "5001:5001"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    networks:
+      - mired
+    depends_on:
+      - eureka-server
+  microservicio-usuarios:
+    container_name: microservicio-usuarios
+    build: ./usuarios
+    ports:
+      - "5002:5002"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    networks:
+      - mired
+    depends_on:
+      - eureka-server
+  microservicio-autenticacion:
+    container_name: microservicio-autenticacion
+    build: ./microauth
+    ports:
+      - "5000:5000"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/bdpruebas
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=rootpass
+      - FIREBASE_CREDENTIALS_PATH=/app/secrets/serviceAccountKey.json
+    volumes:
+      - ./secrets/serviceAccountKey.json:/app/secrets/serviceAccountKey.json:ro
+    depends_on:
+      eureka-server:
+        condition: service_started
+      mysql-container:
+        condition: service_healthy
+    networks:
+      - mired
+  api-gateway:
+    container_name: api-gateway
+    build: ./gateway
+    ports:
+      - "5004:5004"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - FIREBASE_CREDENTIALS_PATH=/app/secrets/serviceAccountKey.json
+    volumes:
+      - ./secrets/serviceAccountKey.json:/app/secrets/serviceAccountKey.json:ro
+    depends_on:
+      - eureka-server
+      - microservicio-productos
+      - microservicio-usuarios
+      - microservicio-autenticacion
+    networks:
+      - mired
+networks:
+  mired:
+    driver: bridge
+volumes:
+  mysql-data:
