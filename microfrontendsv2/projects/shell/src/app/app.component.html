@@ -1,9 +1,25 @@
 <div class="app-container">
   <app-header></app-header>
 
-  <nav class="p-2 bg-light border-bottom">
+  <nav class="p-2 bg-light border-bottom d-flex align-items-center">
     <a routerLink="/clientes" class="btn btn-outline-primary btn-sm me-2">Listar Clientes</a>
     <a routerLink="/registrarClientes" class="btn btn-outline-success btn-sm me-2">Registrar Clientes</a>
+
+    <div class="ms-auto d-flex align-items-center">
+      <ng-container *ngIf="authService.autenticado$ | async; else botonLogin">
+        <span class="me-2 text-secondary small">
+          Hola, <strong>{{ authService.usuario$ | async }}</strong>
+        </span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="logout()">
+          Cerrar sesión
+        </button>
+      </ng-container>
+      <ng-template #botonLogin>
+        <button type="button" class="btn btn-primary btn-sm" (click)="abrirLogin()">
+          Iniciar sesión
+        </button>
+      </ng-template>
+    </div>
   </nav>
 
   <main class="p-3">
@@ -28,4 +44,10 @@
   </main>
 
   <app-footer></app-footer>
+
+  <app-login
+    *ngIf="mostrarLogin"
+    (cerrar)="cerrarLogin()"
+    (loginExitoso)="cerrarLogin()">
+  </app-login>
 </div>

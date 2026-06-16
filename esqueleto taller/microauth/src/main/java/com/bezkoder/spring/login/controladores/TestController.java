@@ -1,13 +1,11 @@
 package com.bezkoder.spring.login.controladores;
 
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-//for Angular Client (withCredentials)
-@CrossOrigin(origins = "http://localhost:4200", maxAge = 3600, allowCredentials="true")
+// CORS lo gestiona exclusivamente el API Gateway; los microservicios no emiten cabeceras CORS.
 @RestController
 @RequestMapping("/api/test")
 public class TestController {

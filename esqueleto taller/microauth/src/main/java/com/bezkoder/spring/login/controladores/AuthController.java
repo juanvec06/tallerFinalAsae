@@ -7,7 +7,6 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,7 +21,8 @@ import com.bezkoder.spring.login.fachada.DTOs.request.SignupRequestDTO;
 import com.bezkoder.spring.login.fachada.DTOs.response.MessageResponseDTO;
 
 
-@CrossOrigin(origins = "http://localhost:4200", maxAge = 3600, allowCredentials="true")
+// CORS lo gestiona exclusivamente el API Gateway (ver application.properties del gateway);
+// los microservicios detras del gateway no deben emitir cabeceras CORS para evitar duplicados.
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {  

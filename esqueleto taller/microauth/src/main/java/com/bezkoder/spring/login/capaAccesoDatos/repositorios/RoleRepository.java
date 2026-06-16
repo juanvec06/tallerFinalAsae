@@ -9,6 +9,6 @@ import com.bezkoder.spring.login.capaAccesoDatos.entidades.ERole;
 import com.bezkoder.spring.login.capaAccesoDatos.entidades.Role;
 
 @Repository
-public interface RoleRepository extends JpaRepository<Role, Long> {
+public interface RoleRepository extends JpaRepository<Role, Integer> {
   Optional<Role> findByName(ERole name);
 }
